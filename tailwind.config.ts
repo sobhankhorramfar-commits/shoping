@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        vazir: ['Vazirmatn', 'sans-serif'],
+        playfair: ['Playfair Display', 'serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -56,6 +60,16 @@ export default {
           "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
+        },
+        luxury: {
+          "rose-gold": "hsl(var(--rose-gold-mist))",
+          "champagne": "hsl(var(--champagne-blush))",
+          "peach": "hsl(var(--silky-peach))",
+          "mauve": "hsl(var(--velvet-mauve))",
+          "berry": "hsl(var(--deep-berry))",
+          "cocoa": "hsl(var(--royal-cocoa))",
+          "pearl": "hsl(var(--pearl-white))",
+          "black": "hsl(var(--luxury-black))",
         },
       },
       borderRadius: {
