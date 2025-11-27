@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import { useState } from "react";
+import { useCart } from "@/contexts/CartContext";
 
 const products = [
   {
@@ -43,6 +44,7 @@ const products = [
 
 const FeaturedProducts = () => {
   const [favorites, setFavorites] = useState<number[]>([]);
+  const { addItem } = useCart();
 
   const toggleFavorite = (id: number) => {
     setFavorites((prev) =>
@@ -51,7 +53,14 @@ const FeaturedProducts = () => {
   };
 
   return (
-    <section className="py-24 px-6 relative">
+    <motion.section
+      id="featured"
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="py-24 px-6 relative"
+    >
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -106,10 +115,10 @@ const FeaturedProducts = () => {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              transition={{ duration: 0.6, delay: index * 0.08 }}
               className="group"
             >
-              <div className="card-luxury aura-glow cursor-pointer relative overflow-hidden">
+              <div className="card-luxury aura-glow cursor-pointer relative overflow-hidden transition-transform duration-500 group-hover:-translate-y-1">
                 {/* Image Container */}
                 <div className="relative h-72 mb-6 rounded-xl overflow-hidden">
                   <motion.img
@@ -171,6 +180,15 @@ const FeaturedProducts = () => {
                     <motion.button
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
+                      onClick={() =>
+                        addItem({
+                          id: product.id,
+                          name: product.name,
+                          brand: product.brand,
+                          price: product.price,
+                          image: product.image,
+                        })
+                      }
                       className="w-full py-3 rounded-full font-semibold flex items-center justify-center gap-2 backdrop-blur-md"
                       style={{
                         background: "rgba(255, 255, 255, 0.95)",
@@ -235,7 +253,7 @@ const FeaturedProducts = () => {
           </motion.button>
         </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

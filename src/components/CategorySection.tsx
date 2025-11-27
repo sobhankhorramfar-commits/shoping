@@ -38,7 +38,14 @@ const categories = [
 
 const CategorySection = () => {
   return (
-    <section className="py-24 px-6 relative">
+    <motion.section
+      id="categories"
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="py-24 px-6 relative"
+    >
       {/* Background Decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -62,10 +69,10 @@ const CategorySection = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
           <motion.div
@@ -110,7 +117,7 @@ const CategorySection = () => {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: index * 0.08 }}
                 className="group"
               >
                 <div className="card-luxury aura-glow cursor-pointer relative overflow-hidden h-full">
@@ -197,7 +204,7 @@ const CategorySection = () => {
           </motion.button>
         </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

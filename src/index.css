@@ -46,6 +46,15 @@
     --input: 25 40% 90%;
     --ring: 15 40% 83%;
 
+    /* Theming Tokens (Light Mode) */
+    --color-bg: var(--background);
+    --color-surface: var(--card);
+    --color-text-primary: var(--foreground);
+    --color-text-secondary: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-accent: var(--accent);
+    --color-glow: var(--rose-gold-mist);
+
     --radius: 1rem;
 
     --sidebar-background: 0 0% 98%;
@@ -78,10 +87,10 @@
   }
 
   .dark {
-    --background: 0 5% 11%;
-    --foreground: 25 100% 98%;
+    --background: 0 6% 9%;
+    --foreground: 25 92% 97%;
 
-    --card: 0 5% 15%;
+    --card: 0 5% 17%;
     --card-foreground: 25 100% 98%;
 
     --popover: 0 5% 15%;
@@ -93,8 +102,8 @@
     --secondary: 330 25% 53%;
     --secondary-foreground: 25 100% 98%;
 
-    --muted: 0 5% 20%;
-    --muted-foreground: 25 40% 70%;
+    --muted: 0 5% 19%;
+    --muted-foreground: 25 38% 80%;
 
     --accent: 330 25% 53%;
     --accent-foreground: 25 100% 98%;
@@ -102,8 +111,8 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 25 100% 98%;
 
-    --border: 0 5% 25%;
-    --input: 0 5% 25%;
+    --border: 0 5% 24%;
+    --input: 0 5% 26%;
     --ring: 15 40% 83%;
     
     --sidebar-background: 0 5% 11%;
@@ -112,8 +121,17 @@
     --sidebar-primary-foreground: 0 5% 11%;
     --sidebar-accent: 0 5% 20%;
     --sidebar-accent-foreground: 25 100% 95%;
-    --sidebar-border: 0 5% 25%;
+    --sidebar-border: 0 5% 24%;
     --sidebar-ring: 15 40% 83%;
+
+    /* Theming Tokens (Dark Mode) */
+    --color-bg: var(--background);
+    --color-surface: var(--card);
+    --color-text-primary: var(--foreground);
+    --color-text-secondary: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-accent: var(--accent);
+    --color-glow: var(--velvet-mauve);
   }
 }
 
@@ -123,7 +141,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-vazir;
+    @apply bg-background text-foreground font-vazir transition-colors duration-300;
     direction: rtl;
   }
   
@@ -183,12 +201,34 @@
   .aura-glow::after {
     content: '';
     @apply absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 pointer-events-none;
-    background: radial-gradient(circle at center, hsl(var(--rose-gold-mist) / 0.3) 0%, transparent 70%);
+    background: radial-gradient(circle at center, hsl(var(--color-glow) / 0.3) 0%, transparent 70%);
     filter: blur(20px);
   }
   
   .aura-glow:hover::after {
     @apply opacity-100;
+  }
+
+  /* Minimal Footer Cards */
+  .footer-card {
+    @apply relative rounded-xl border text-sm p-4 md:p-5 lg:p-6;
+    background-color: hsl(var(--color-bg) / 0.96);
+    border-color: hsl(var(--color-border) / 0.35);
+    box-shadow: 0 0 0 1px hsl(var(--color-border) / 0.06);
+    transition:
+      box-shadow 280ms ease,
+      border-color 280ms ease,
+      background-color 280ms ease;
+    outline: none;
+  }
+
+  .footer-card:hover,
+  .footer-card:focus-visible {
+    background-color: hsl(var(--color-bg) / 0.98);
+    border-color: hsl(var(--color-accent) / 0.6);
+    box-shadow:
+      0 0 0 1px hsl(var(--color-border) / 0.35),
+      0 0 40px hsl(var(--color-glow) / 0.18);
   }
 }
 

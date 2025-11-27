@@ -80,5 +80,18 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",
     "vite": "^5.4.19"
-  }
+  },
+  "description": "**URL**: https://lovable.dev/projects/fadf48a3-1fb3-470d-bfbe-8070a25416e9",
+  "main": "eslint.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alighiasvand7/hello-world-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/alighiasvand7/hello-world-project/issues"
+  },
+  "homepage": "https://github.com/alighiasvand7/hello-world-project#readme"
 }
